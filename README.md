@@ -8,9 +8,9 @@
 
 | 想做什么 | 工具 | 适用环境 | 版本 |
 | --- | --- | --- | --- |
-| 从入口文件看懂项目依赖，按注释标题折叠代码 | [文件依赖图与 Markdown 风格标题](vscode/heading-folds/README.md) | VS Code · C / C++ | [2.2.0 VSIX](vscode/heading-folds-2.2.0.vsix) |
-| 调整背景、透明度和毛玻璃，按时间切换壁纸 | [Any Background](dsh/dsh-any-background/README.zh.md) | DSH Web / 桌面端 | 0.4.2 |
-| 在侧栏选择工作目录、运行 PowerShell 和复用历史命令 | [命令台](dsh/ps-command-bench/README.md) | DSH 桌面端 · Windows | 0.7.0 |
+| 将c/c++代码markdown风格，用文件依赖图实现工程结构可视化 | [文件依赖图与 Markdown 风格标题](vscode/heading-folds/README.md) | VS Code · C / C++ | [2.2.0 VSIX](vscode/heading-folds-2.2.0.vsix) |
+| 类似网页元素捕捉器，轻松调整背景、透明度和毛玻璃，按时间切换壁纸 | [Any Background](dsh/dsh-any-background/README.zh.md) | DSH Web / 桌面端 | 0.4.2 |
+| 在侧栏运行的powershell命令台、记录复用历史命令、图形化选择文件路径 | [命令台](dsh/ps-command-bench/README.md) | DSH 桌面端 · Windows | 0.7.0 |
 
 ## VS Code 功能预览
 
