@@ -1,0 +1,43 @@
+{
+  "name": "heading-folds",
+  "displayName": "C/C++ 依赖图与标题折叠",
+  "description": "项目文件依赖图、源码跳转、分级标题样式与折叠。",
+  "version": "2.1.0",
+  "publisher": "chickencheng",
+  "engines": {
+    "vscode": "^1.151.0"
+  },
+  "activationEvents": [
+    "onLanguage:c",
+    "onLanguage:cpp",
+    "onView:fantastic.dependencies"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "fantastic-directory",
+          "title": "依赖图",
+          "icon": "outline.svg"
+        }
+      ]
+    },
+    "views": {
+      "fantastic-directory": [
+        {
+          "id": "fantastic.dependencies",
+          "name": "依赖图",
+          "visibility": "visible",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chickencheng/fantasticTools.git",
+    "directory": "vscode/heading-folds"
+  }
+}

@@ -37,6 +37,7 @@
 *.mp4      binary
 *.webm     binary
 *.zip      binary
+*.vsix     binary
 *.7z       binary
 
 # sourcemap 是构建产物的单行 JSON，diff 没有可读性，折叠显示

@@ -39,7 +39,7 @@ ps-command-bench/
 
 ```powershell
 # 在仓库根目录执行；也可以右键 install.ps1 →“使用 PowerShell 运行”
-.\ps-command-bench\install.ps1
+.\dsh\ps-command-bench\install.ps1
 ```
 
 脚本会：
@@ -90,7 +90,7 @@ ps-command-bench/
 ## 卸载
 
 ```powershell
-.\ps-command-bench\uninstall.ps1
+.\dsh\ps-command-bench\uninstall.ps1
 ```
 
 它会从 `dsh.profile.bundles` 移除条目（先备份）并删除 `node_modules/ps-command-bench`，之后重启 DSH。

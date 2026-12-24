@@ -1,0 +1,139 @@
+// 同级或更高级标题结束当前分区。函数内部的分区不能越过所在代码块。
+function ranges(lines) {
+    const stack = [];
+    const result = [];
+    function close(end) {
+        const { start } = stack.pop();
+        while (end > start && !lines[end].trim()) end--;
+        if (end > start) result.push({ start, end });
+    }
+    lines.forEach((line, index) => {
+        if (!line.trim()) return;
+        const indent = line.match(/^\s*/)[0].replace(/\t/g, '    ').length;
+        const match = /^\s*\/\/\s+(#{1,4})\s+\S/.exec(line);
+        const level = match ? match[1].length : Infinity;
+        while (stack.length) {
+            const top = stack[stack.length - 1];
+            if (top.level < level && top.indent <= indent) break;
+            close(index - 1);
+        }
+        if (match) stack.push({ start: index, level, indent });
+    });
+    while (stack.length) close(lines.length - 1);
+    return result.sort((a, b) => a.start - b.start);
+}
+
+// 每个文件独立建立目录，标题对应的行号与编辑器使用相同的零基索引。
+function headings(lines, uri) {
+    const roots = [];
+    const parents = [];
+    lines.forEach((line, index) => {
+        const match = /^\s*\/\/\s+(#{1,4})\s+(\S.*)$/.exec(line);
+        if (!match) return;
+        const node = { label: match[2].trim(), level: match[1].length,
+            uri, line: index, children: [] };
+        while (parents.length && parents.at(-1).level >= node.level) parents.pop();
+        (parents.length ? parents.at(-1).children : roots).push(node);
+        parents.push(node);
+    });
+    return roots;
+}
+
+// 标题样式和目录共用同一套层级。只修饰正文，留出前缀供隐藏符号扩展处理。
+function bindHeadingStyles(vscode, context, folders) {
+    const styles = ['#FFD166', '#63C8FF', '#65E6BD', '#D9A6FF'].map((color, i) =>
+        vscode.window.createTextEditorDecorationType({
+            color,
+            fontWeight: i === 0 ? 'bold' : 'normal',
+            letterSpacing: 'normal',
+            textDecoration: `none; font-family: "Microsoft YaHei", sans-serif; font-size: ${18 - i}px`
+        }));
+    // 恢复标签页时 Windows 盘符的大小写可能发生变化，按本地路径匹配。
+    const path = require('node:path');
+    function paint(editor) {
+        if (!editor || editor.document.isClosed || editor.document.uri.scheme !== 'file') return;
+        const filename = editor.document.uri.fsPath;
+        if (!folders.some(folder => /^(?!\.\.[\\/]).+\.(?:c|h|cpp|hpp)$/i.test(
+            path.relative(folder.fsPath, filename)))) return;
+        const groups = styles.map(() => []);
+        function collect(nodes) {
+            for (const node of nodes) {
+                const line = editor.document.lineAt(node.line);
+                const start = line.text.indexOf(node.label, line.text.indexOf('#') + node.level);
+                if (start >= 0) groups[node.level - 1].push(new vscode.Range(
+                    node.line, start, node.line, start + node.label.length));
+                collect(node.children);
+            }
+        }
+        collect(headings(editor.document.getText().split(/\r?\n/), editor.document.uri));
+        styles.forEach((style, i) => editor.setDecorations(style, groups[i]));
+    }
+    const repaint = () => vscode.window.visibleTextEditors.forEach(paint);
+    let timer;
+    function restore() {
+        repaint();
+        clearTimeout(timer);
+        timer = setTimeout(repaint, 350);
+    }
+    context.subscriptions.push(...styles, {dispose: () => clearTimeout(timer)},
+        vscode.window.onDidChangeVisibleTextEditors(restore),
+        vscode.window.onDidChangeActiveTextEditor(restore),
+        vscode.window.onDidChangeActiveColorTheme(restore),
+        vscode.window.onDidChangeWindowState(state => { if (state.focused) restore(); }),
+        vscode.workspace.onDidOpenTextDocument(restore),
+        vscode.workspace.onDidChangeConfiguration(event => {
+            if (event.affectsConfiguration('editor')) restore();
+        }),
+        vscode.workspace.onDidChangeTextDocument(event => {
+            for (const editor of vscode.window.visibleTextEditors) {
+                if (editor.document === event.document) paint(editor);
+            }
+        }));
+    restore();
+}
+
+function activate(context) {
+    const vscode = require('vscode');
+    const selector = [];
+    for (const folder of vscode.workspace.workspaceFolders || []) {
+        if (folder.uri.scheme !== 'file') continue;
+        selector.push({
+            scheme: 'file',
+            pattern: new vscode.RelativePattern(folder, '**/*.{c,h,cpp,hpp}')
+        });
+    }
+    const folders = selector.map(s => s.pattern.baseUri);
+    bindHeadingStyles(vscode, context, folders);
+    const graph = require('./graph');
+    const changed = new vscode.EventEmitter();
+    let timer;
+    const refresh = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => changed.fire(undefined), 180);
+    };
+    context.subscriptions.push(changed, { dispose: () => clearTimeout(timer) },
+        vscode.window.registerWebviewViewProvider('fantastic.dependencies', {
+            resolveWebviewView(view) {
+                graph.connect(vscode, context, view, folders, changed.event, headings);
+            }
+        }),
+        vscode.workspace.onDidChangeTextDocument(e => {
+            if (vscode.languages.match(selector, e.document)) refresh();
+        }),
+        vscode.window.onDidChangeActiveTextEditor(refresh)
+    );
+    for (const { pattern } of selector) {
+        const watcher = vscode.workspace.createFileSystemWatcher(pattern);
+        context.subscriptions.push(watcher, watcher.onDidChange(refresh),
+            watcher.onDidCreate(refresh), watcher.onDidDelete(refresh));
+    }
+    context.subscriptions.push(vscode.languages.registerFoldingRangeProvider(selector, {
+        provideFoldingRanges(document) {
+            const blocks = ranges(document.getText().split(/\r?\n/));
+            return blocks.map(({ start, end }) =>
+                new vscode.FoldingRange(start, end, vscode.FoldingRangeKind.Region));
+        }
+    }));
+}
+
+module.exports = { activate, ranges, headings, bindHeadingStyles };
