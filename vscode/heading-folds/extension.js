@@ -39,8 +39,25 @@ function headings(lines, uri) {
     return roots;
 }
 
-// 标题样式和目录共用同一套层级。只修饰正文，留出前缀供隐藏符号扩展处理。
+// 前缀独立装饰，选区经过的行保留原文。移动光标时复用已解析的位置。
+function hiddenMarkers(markers, selections) {
+    return markers.filter(range => !selections.some(selection =>
+        selection.start.line <= range.start.line && range.start.line <= selection.end.line));
+}
+
 function bindHeadingStyles(vscode, context, folders) {
+    const prefixes = new WeakMap();
+    const hidden = vscode.window.createTextEditorDecorationType({
+        textDecoration: 'none; font-size: 0px; letter-spacing: 0px',
+        opacity: '0'
+    });
+    function updatePrefixes(editor) {
+        const markers = prefixes.get(editor);
+        if (!markers) return;
+        const enabled = vscode.workspace.getConfiguration('headingFolds', editor.document.uri)
+            .get('hideMarkers', true);
+        editor.setDecorations(hidden, enabled ? hiddenMarkers(markers, editor.selections) : []);
+    }
     const styles = ['#FFD166', '#63C8FF', '#65E6BD', '#D9A6FF'].map((color, i) =>
         vscode.window.createTextEditorDecorationType({
             color,
@@ -56,10 +73,15 @@ function bindHeadingStyles(vscode, context, folders) {
         if (!folders.some(folder => /^(?!\.\.[\\/]).+\.(?:c|h|cpp|hpp)$/i.test(
             path.relative(folder.fsPath, filename)))) return;
         const groups = styles.map(() => []);
+        const markers = [];
         function collect(nodes) {
             for (const node of nodes) {
                 const line = editor.document.lineAt(node.line);
                 const start = line.text.indexOf(node.label, line.text.indexOf('#') + node.level);
+                if (start > line.firstNonWhitespaceCharacterIndex) {
+                    markers.push(new vscode.Range(node.line, line.firstNonWhitespaceCharacterIndex,
+                        node.line, start));
+                }
                 if (start >= 0) groups[node.level - 1].push(new vscode.Range(
                     node.line, start, node.line, start + node.label.length));
                 collect(node.children);
@@ -67,6 +89,8 @@ function bindHeadingStyles(vscode, context, folders) {
         }
         collect(headings(editor.document.getText().split(/\r?\n/), editor.document.uri));
         styles.forEach((style, i) => editor.setDecorations(style, groups[i]));
+        prefixes.set(editor, markers);
+        updatePrefixes(editor);
     }
     const repaint = () => vscode.window.visibleTextEditors.forEach(paint);
     let timer;
@@ -75,14 +99,15 @@ function bindHeadingStyles(vscode, context, folders) {
         clearTimeout(timer);
         timer = setTimeout(repaint, 350);
     }
-    context.subscriptions.push(...styles, {dispose: () => clearTimeout(timer)},
+    context.subscriptions.push(...styles, hidden, {dispose: () => clearTimeout(timer)},
+        vscode.window.onDidChangeTextEditorSelection(e => updatePrefixes(e.textEditor)),
         vscode.window.onDidChangeVisibleTextEditors(restore),
         vscode.window.onDidChangeActiveTextEditor(restore),
         vscode.window.onDidChangeActiveColorTheme(restore),
         vscode.window.onDidChangeWindowState(state => { if (state.focused) restore(); }),
         vscode.workspace.onDidOpenTextDocument(restore),
         vscode.workspace.onDidChangeConfiguration(event => {
-            if (event.affectsConfiguration('editor')) restore();
+            if (event.affectsConfiguration('editor') || event.affectsConfiguration('headingFolds')) restore();
         }),
         vscode.workspace.onDidChangeTextDocument(event => {
             for (const editor of vscode.window.visibleTextEditors) {
@@ -136,4 +161,4 @@ function activate(context) {
     }));
 }
 
-module.exports = { activate, ranges, headings, bindHeadingStyles };
+module.exports = { activate, ranges, headings, bindHeadingStyles, hiddenMarkers };

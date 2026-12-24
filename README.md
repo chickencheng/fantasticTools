@@ -8,13 +8,23 @@
 
 | 想做什么 | 工具 | 适用环境 | 版本 |
 | --- | --- | --- | --- |
-| 从入口文件看懂项目依赖，按注释标题折叠代码 | [代码依赖图与标题折叠](vscode/heading-folds/README.md) | VS Code · C / C++ | [2.1.0 VSIX](vscode/heading-folds-2.1.0.vsix) |
+| 从入口文件看懂项目依赖，按注释标题折叠代码 | [文件依赖图与 Markdown 风格标题](vscode/heading-folds/README.md) | VS Code · C / C++ | [2.2.0 VSIX](vscode/heading-folds-2.2.0.vsix) |
 | 调整背景、透明度和毛玻璃，按时间切换壁纸 | [Any Background](dsh/dsh-any-background/README.zh.md) | DSH Web / 桌面端 | 0.4.2 |
 | 在侧栏选择工作目录、运行 PowerShell 和复用历史命令 | [命令台](dsh/ps-command-bench/README.md) | DSH 桌面端 · Windows | 0.7.0 |
 
+## VS Code 功能预览
+
+在 C/C++ 注释中使用 `// #` 到 `// ####`，即可按模块、功能和步骤组织代码。下图对比原文、分级标题和折叠后的效果。
+
+[![Markdown 风格的四级标题与折叠示意](vscode/heading-folds/assets/headings.png)](vscode/heading-folds/README.md#markdown-风格标题)
+
+点击文件节点打开源码，再从标题目录跳到对应行。
+
+[![文件依赖图与标题导航示意](vscode/heading-folds/assets/graph.png)](vscode/heading-folds/README.md#文件依赖图与源码跳转)
+
 ## 快速安装
 
-克隆后在仓库根目录运行对应命令。只需要 VS Code 扩展时，也可以直接下载 [VSIX 安装包](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/heading-folds-2.1.0.vsix)，用 VS Code 的 **Extensions: Install from VSIX…** 打开。
+克隆后在仓库根目录运行对应命令。只需要 VS Code 扩展时，也可以直接下载 [VSIX 安装包](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/heading-folds-2.2.0.vsix)，用 VS Code 的 **Extensions: Install from VSIX…** 打开。
 
 ```sh
 git clone https://github.com/chickencheng/fantasticTools.git
@@ -24,7 +34,7 @@ cd fantasticTools
 **VS Code · 文件依赖图**
 
 ```sh
-code --install-extension ./vscode/heading-folds-2.1.0.vsix
+code --install-extension ./vscode/heading-folds-2.2.0.vsix
 ```
 
 打开 C/C++ 工程，点击右侧辅助栏的「依赖图」。在代码里写下 `// # 模块` 和 `// ## 功能` 即可使用标题折叠。
@@ -52,7 +62,7 @@ fantasticTools/
 │   └── ps-command-bench/         PowerShell 命令台
 └── vscode/
     ├── heading-folds/            扩展源码、测试和打包脚本
-    └── heading-folds-2.1.0.vsix  可直接安装的扩展
+    └── heading-folds-2.2.0.vsix  可直接安装的扩展
 ```
 
 ## 添加工具

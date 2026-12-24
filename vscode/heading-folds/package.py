@@ -23,7 +23,7 @@ manifest = f"""<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.
     <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true"/>
   </Assets>
 </PackageManifest>"""
-types = {"js": "application/javascript", "html": "text/html", "json": "application/json",
+types = {"png": "image/png", "js": "application/javascript", "html": "text/html", "json": "application/json",
          "svg": "image/svg+xml", "md": "text/markdown", "vsixmanifest": "text/xml"}
 content = '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
 content += "".join(f'<Default Extension="{k}" ContentType="{v}"/>' for k, v in types.items())
@@ -35,4 +35,7 @@ with ZipFile(output, "w") as archive:
         entries["extension/" + name] = (root / name).read_text("utf-8")
     for name, text in entries.items():
         archive.writestr(ZipInfo(name), text, compress_type=ZIP_DEFLATED)
+    for image in sorted((root / "assets").glob("*.png")):
+        archive.writestr(ZipInfo("extension/assets/" + image.name), image.read_bytes(),
+                         compress_type=ZIP_DEFLATED)
 print(output.name)

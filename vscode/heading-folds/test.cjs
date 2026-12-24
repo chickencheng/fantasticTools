@@ -1,8 +1,23 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { headings, ranges } = require('./extension');
+const { headings, ranges, hiddenMarkers } = require('./extension');
 const { model } = require('./graph');
 const { layout } = require('./layout');
+
+test('Markdown markers are visible on edited and selected lines', () => {
+  const markers = [0, 1, 4, 6].map(line => ({start:{line}}));
+  assert.deepEqual(hiddenMarkers(markers, []), markers);
+  const selections = [{start:{line:1},end:{line:4}}, {start:{line:6},end:{line:6}}];
+  assert.deepEqual(hiddenMarkers(markers, selections), [markers[0]]);
+});
+
+test('README sample has four heading levels and folds lines 6–10', () => {
+  const readme = require('node:fs').readFileSync(__dirname + '/README.md', 'utf8');
+  const lines = readme.split('```c\n')[1].split('\n```')[0].split('\n');
+  assert.deepEqual(ranges(lines).map(r => r.start), [0,1,4,6]);
+  assert.equal(ranges(lines)[2].end, 9);
+  assert.equal(headings(lines)[0].children[0].children[0].children[0].level, 4);
+});
 
 test('nested headings and block boundaries', () => {
   const lines = ['// # Main', '// ## Setup', 'void f() {', '  // ### GPIO',
