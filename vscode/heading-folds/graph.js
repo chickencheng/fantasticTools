@@ -62,8 +62,9 @@ function connect(vscode, context, view, folders, onChange, headings) {
             } catch { continue; }
             if (uri.toString() === active?.toString()) current = name;
             next.set(name, uri);
-            const flatten = entries => entries.flatMap(({label, line, level, children}) =>
-                [{label, line, level}, ...flatten(children)]);
+            const numbered = vscode.workspace.getConfiguration('headingFolds', uri).get('numberHeadings', true);
+            const flatten = entries => entries.flatMap(({label, line, level, number, children}) =>
+                [{label: numbered ? number + ' ' + label : label, line, level}, ...flatten(children)]);
             sections[name] = flatten(headings(text.split(/\r?\n/), uri));
             files.set(name, text);
         }

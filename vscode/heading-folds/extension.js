@@ -33,7 +33,12 @@ function headings(lines, uri) {
         const node = { label: match[2].trim(), level: match[1].length,
             uri, line: index, children: [] };
         while (parents.length && parents.at(-1).level >= node.level) parents.pop();
-        (parents.length ? parents.at(-1).children : roots).push(node);
+        // 以实际父节点为准，跳过某级时不生成 1.0.1 之类的空层。
+        const parent = parents.at(-1);
+        const siblings = parent ? parent.children : roots;
+        const ordinal = siblings.length + 1;
+        node.number = parent ? parent.number + '.' + ordinal : String(ordinal);
+        siblings.push(node);
         parents.push(node);
     });
     return roots;
@@ -73,6 +78,8 @@ function bindHeadingStyles(vscode, context, folders) {
         if (!folders.some(folder => /^(?!\.\.[\\/]).+\.(?:c|h|cpp|hpp)$/i.test(
             path.relative(folder.fsPath, filename)))) return;
         const groups = styles.map(() => []);
+        const numbered = vscode.workspace.getConfiguration('headingFolds', editor.document.uri)
+            .get('numberHeadings', true);
         const markers = [];
         function collect(nodes) {
             for (const node of nodes) {
@@ -82,8 +89,13 @@ function bindHeadingStyles(vscode, context, folders) {
                     markers.push(new vscode.Range(node.line, line.firstNonWhitespaceCharacterIndex,
                         node.line, start));
                 }
-                if (start >= 0) groups[node.level - 1].push(new vscode.Range(
-                    node.line, start, node.line, start + node.label.length));
+                if (start >= 0) {
+                    const range = new vscode.Range(node.line, start, node.line, start + node.label.length);
+                    // 虚拟前缀不改变源码、折叠范围和跳转行号。
+                    groups[node.level - 1].push(numbered
+                        ? {range, renderOptions: {before: {contentText: node.number + '\u00a0'}}}
+                        : range);
+                }
                 collect(node.children);
             }
         }
@@ -144,6 +156,9 @@ function activate(context) {
         }),
         vscode.workspace.onDidChangeTextDocument(e => {
             if (vscode.languages.match(selector, e.document)) refresh();
+        }),
+        vscode.workspace.onDidChangeConfiguration(event => {
+            if (event.affectsConfiguration('headingFolds.numberHeadings')) refresh();
         }),
         vscode.window.onDidChangeActiveTextEditor(refresh)
     );

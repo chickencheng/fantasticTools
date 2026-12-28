@@ -4,6 +4,18 @@ const { headings, ranges, hiddenMarkers } = require('./extension');
 const { model } = require('./graph');
 const { layout } = require('./layout');
 
+test('automatic numbering follows hierarchy, edits and file boundaries', () => {
+  const flatten = nodes => nodes.flatMap(n => [n.number, ...flatten(n.children)]);
+  const lines = ['// # A', '// ## B', '// ### C', '// #### D', '// ## E', '// # F', '// ### G'];
+  assert.deepEqual(flatten(headings(lines)), ['1','1.1','1.1.1','1.1.1.1','1.2','2','2.1']);
+  lines.splice(1, 0, '// ## New');
+  assert.equal(headings(lines)[0].children[1].number, '1.2');
+  lines.splice(1, 1);
+  assert.equal(headings(lines)[0].children[0].number, '1.1');
+  assert.equal(headings(['// ## Another file'])[0].number, '1');
+  assert.equal(headings(Array(12).fill('// # Duplicate'))[11].number, '12');
+});
+
 test('Markdown markers are visible on edited and selected lines', () => {
   const markers = [0, 1, 4, 6].map(line => ({start:{line}}));
   assert.deepEqual(hiddenMarkers(markers, []), markers);

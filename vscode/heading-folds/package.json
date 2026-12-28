@@ -2,7 +2,7 @@
   "name": "heading-folds",
   "displayName": "C/C++ 文件依赖图与 Markdown 风格标题",
   "description": "用 // # 编写四级注释标题，支持隐藏前缀、分级折叠、文件依赖图和源码跳转。",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "publisher": "chickencheng",
   "engines": {
     "vscode": "^1.151.0"
@@ -22,6 +22,12 @@
           "default": true,
           "scope": "resource",
           "description": "隐藏注释标题的 // # 前缀。编辑或选中标题行时显示原文。"
+        },
+        "headingFolds.numberHeadings": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "按文件内的标题层级自动编号，同步显示在编辑器和依赖图目录中。不会改写源文件。"
         }
       }
     },
