@@ -1,8 +1,8 @@
 {
   "name": "heading-folds",
-  "displayName": "C/C++ 文件依赖图与 Markdown 风格标题",
-  "description": "用 // # 编写四级注释标题，支持隐藏前缀、分级折叠、文件依赖图和源码跳转。",
-  "version": "2.3.0",
+  "displayName": "章序 Code Atlas · C/C++ 标题与依赖图",
+  "description": "在 C/C++ 注释中用 // # 组织四级标题。可视化设置字体、配色和编号，折叠代码，沿 #include 依赖图定位文件与章节。",
+  "version": "2.4.0",
   "publisher": "chickencheng",
   "engines": {
     "vscode": "^1.151.0"
@@ -10,12 +10,13 @@
   "activationEvents": [
     "onLanguage:c",
     "onLanguage:cpp",
-    "onView:fantastic.dependencies"
+    "onView:fantastic.dependencies",
+    "onCommand:headingFolds.edit"
   ],
   "main": "./extension.js",
   "contributes": {
     "configuration": {
-      "title": "Heading Folds",
+      "title": "章序 Code Atlas",
       "properties": {
         "headingFolds.hideMarkers": {
           "type": "boolean",
@@ -28,6 +29,12 @@
           "default": true,
           "scope": "resource",
           "description": "按文件内的标题层级自动编号，同步显示在编辑器和依赖图目录中。不会改写源文件。"
+        },
+        "headingFolds.profile": {
+          "type": "object",
+          "scope": "resource",
+          "default": {},
+          "markdownDescription": "标题外观、序号格式与目录偏好。使用命令 **章序：编辑标题样式与编号** 预览并保存。"
         }
       }
     },
@@ -35,7 +42,7 @@
       "secondarySidebar": [
         {
           "id": "fantastic-directory",
-          "title": "依赖图",
+          "title": "章序",
           "icon": "outline.svg"
         }
       ]
@@ -44,9 +51,32 @@
       "fantastic-directory": [
         {
           "id": "fantastic.dependencies",
-          "name": "依赖图",
+          "name": "章序 · 依赖图",
           "visibility": "visible",
           "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "headingFolds.edit",
+        "title": "编辑标题样式与编号",
+        "category": "章序",
+        "icon": "$(settings-gear)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "headingFolds.edit",
+          "when": "view == fantastic.dependencies",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "headingFolds.edit",
+          "when": "resourceLangId == c || resourceLangId == cpp"
         }
       ]
     }
@@ -56,5 +86,19 @@
     "type": "git",
     "url": "https://github.com/chickencheng/fantasticTools.git",
     "directory": "vscode/heading-folds"
-  }
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "C++",
+    "C",
+    "Markdown",
+    "folding",
+    "outline",
+    "dependency graph",
+    "标题",
+    "依赖图"
+  ]
 }

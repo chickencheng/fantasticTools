@@ -1,3 +1,4 @@
+const style = require('./style');
 // 同级或更高级标题结束当前分区。函数内部的分区不能越过所在代码块。
 function ranges(lines) {
     const stack = [];
@@ -24,7 +25,8 @@ function ranges(lines) {
 }
 
 // 每个文件独立建立目录，标题对应的行号与编辑器使用相同的零基索引。
-function headings(lines, uri) {
+function headings(lines, uri, profile = style.base()) {
+    let serial = 0;
     const roots = [];
     const parents = [];
     lines.forEach((line, index) => {
@@ -36,8 +38,9 @@ function headings(lines, uri) {
         // 以实际父节点为准，跳过某级时不生成 1.0.1 之类的空层。
         const parent = parents.at(-1);
         const siblings = parent ? parent.children : roots;
-        const ordinal = siblings.length + 1;
-        node.number = parent ? parent.number + '.' + ordinal : String(ordinal);
+        const ord = style.ordinal(profile, node.level, siblings.length, serial++, parent?.parts);
+        node.number = ord.number;
+        node.parts = ord.parts;
         siblings.push(node);
         parents.push(node);
     });
@@ -63,23 +66,35 @@ function bindHeadingStyles(vscode, context, folders) {
             .get('hideMarkers', true);
         editor.setDecorations(hidden, enabled ? hiddenMarkers(markers, editor.selections) : []);
     }
-    const styles = ['#FFD166', '#63C8FF', '#65E6BD', '#D9A6FF'].map((color, i) =>
-        vscode.window.createTextEditorDecorationType({
-            color,
-            fontWeight: i === 0 ? 'bold' : 'normal',
-            letterSpacing: 'normal',
-            textDecoration: `none; font-family: "Microsoft YaHei", sans-serif; font-size: ${18 - i}px`
-        }));
+    // 一个工作区一组样式，样式改变时释放旧装饰，避免覆盖其他工作区。
+    const cache = new Map();
+    function stylesFor(folder, profile) {
+        const key = folder.fsPath;
+        const signature = JSON.stringify(profile.levels);
+        const old = cache.get(key);
+        if (old?.signature === signature) return old.styles;
+        old?.styles.forEach(s => s.dispose());
+        const styles = profile.levels.map(row => {
+            const font = row.font ? 'font-family: "' + row.font + '", sans-serif; ' : '';
+            const css = (row.underline ? 'underline' : 'none') + '; ' + font + 'font-size: ' + row.size + 'px';
+            return vscode.window.createTextEditorDecorationType({
+                color: row.color, fontWeight: row.bold ? 'bold' : 'normal',
+                fontStyle: row.italic ? 'italic' : 'normal', letterSpacing: 'normal',
+                textDecoration: css
+            });
+        });
+        cache.set(key, {signature, styles});
+        return styles;
+    }
     // 恢复标签页时 Windows 盘符的大小写可能发生变化，按本地路径匹配。
-    const path = require('node:path');
     function paint(editor) {
         if (!editor || editor.document.isClosed || editor.document.uri.scheme !== 'file') return;
         const filename = editor.document.uri.fsPath;
-        if (!folders.some(folder => /^(?!\.\.[\\/]).+\.(?:c|h|cpp|hpp)$/i.test(
-            path.relative(folder.fsPath, filename)))) return;
+        const folder = vscode.workspace.getWorkspaceFolder(editor.document.uri);
+        if (!folder || !/\.(?:c|h|cpp|hpp)$/i.test(filename)) return;
+        const profile = style.read(vscode, editor.document.uri);
+        const styles = stylesFor(folder.uri, profile);
         const groups = styles.map(() => []);
-        const numbered = vscode.workspace.getConfiguration('headingFolds', editor.document.uri)
-            .get('numberHeadings', true);
         const markers = [];
         function collect(nodes) {
             for (const node of nodes) {
@@ -92,14 +107,14 @@ function bindHeadingStyles(vscode, context, folders) {
                 if (start >= 0) {
                     const range = new vscode.Range(node.line, start, node.line, start + node.label.length);
                     // 虚拟前缀不改变源码、折叠范围和跳转行号。
-                    groups[node.level - 1].push(numbered
-                        ? {range, renderOptions: {before: {contentText: node.number + '\u00a0'}}}
+                    groups[node.level - 1].push(node.number
+                        ? {range, renderOptions: {before: {color: profile.levels[node.level - 1].color, contentText: node.number + '\u00a0'}}}
                         : range);
                 }
                 collect(node.children);
             }
         }
-        collect(headings(editor.document.getText().split(/\r?\n/), editor.document.uri));
+        collect(headings(editor.document.getText().split(/\r?\n/), editor.document.uri, profile));
         styles.forEach((style, i) => editor.setDecorations(style, groups[i]));
         prefixes.set(editor, markers);
         updatePrefixes(editor);
@@ -111,7 +126,10 @@ function bindHeadingStyles(vscode, context, folders) {
         clearTimeout(timer);
         timer = setTimeout(repaint, 350);
     }
-    context.subscriptions.push(...styles, hidden, {dispose: () => clearTimeout(timer)},
+    context.subscriptions.push(hidden, {dispose: () => {
+        clearTimeout(timer);
+        cache.forEach(entry => entry.styles.forEach(s => s.dispose()));
+    }},
         vscode.window.onDidChangeTextEditorSelection(e => updatePrefixes(e.textEditor)),
         vscode.window.onDidChangeVisibleTextEditors(restore),
         vscode.window.onDidChangeActiveTextEditor(restore),
@@ -141,6 +159,7 @@ function activate(context) {
     }
     const folders = selector.map(s => s.pattern.baseUri);
     bindHeadingStyles(vscode, context, folders);
+    require('./studio').register(vscode, context);
     const graph = require('./graph');
     const changed = new vscode.EventEmitter();
     let timer;
@@ -158,7 +177,7 @@ function activate(context) {
             if (vscode.languages.match(selector, e.document)) refresh();
         }),
         vscode.workspace.onDidChangeConfiguration(event => {
-            if (event.affectsConfiguration('headingFolds.numberHeadings')) refresh();
+            if (event.affectsConfiguration('headingFolds')) refresh();
         }),
         vscode.window.onDidChangeActiveTextEditor(refresh)
     );

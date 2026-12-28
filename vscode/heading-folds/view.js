@@ -104,14 +104,24 @@ function render() {
     for (const section of data.sections[selected] || []) {
         const btn = document.createElement('button');
         btn.className = 'l'+section.level;
+        const row = data.profile.levels[section.level-1];
+        if (data.profile.sidebar) {
+            btn.style.color = row.color;
+            btn.style.fontFamily = row.font;
+            btn.style.fontSize = row.size+'px';
+            btn.style.fontStyle = row.italic?'italic':'normal';
+            btn.style.fontWeight = row.bold?'bold':'normal';
+            btn.style.textDecoration = row.underline?'underline':'none';
+        }
         btn.textContent = section.label;
         const number = document.createElement('span');
         number.textContent = section.line+1;
-        btn.append(number);
+        if (data.profile.showLines) btn.append(number);
         btn.onclick = () => openFile(selected, section.line);
         el('sections').append(btn);
     }
 }
+el('settings').onclick = () => vscode.postMessage({type:'settings'});
 el('file').onchange = event => openFile(event.target.value);
 el('less').onclick = () => { zoom = Math.max(.75,zoom-.25); draw(); };
 el('more').onclick = () => { zoom = Math.min(3,zoom+.25); draw(); };

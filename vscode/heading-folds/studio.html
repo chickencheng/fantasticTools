@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-__NONCE__'; script-src 'nonce-__NONCE__'">
+<style nonce="__NONCE__">
+*{box-sizing:border-box}
+body{margin:auto;padding:18px 24px 90px;max-width:1170px;line-height:1.55}
+h1,h2,p{margin:0}h1{font-size:22px}h2{font-size:15px;margin:18px 0 9px}
+p,small,.note{color:var(--vscode-descriptionForeground);font-size:12px}
+header,footer,.bar,.checks{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding:6px 0 18px}
+.layout{display:grid;grid-template-columns:minmax(330px,1.35fr) minmax(260px,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:14px;min-width:0}
+section,.preview{border:1px solid var(--vscode-panel-border);padding:14px;border-radius:9px}
+section+section{margin-top:12px}
+input,button,select{font:inherit;border-radius:5px;min-width:0;border:1px solid var(--vscode-input-border,transparent);padding:6px 9px;background:var(--vscode-input-background);color:var(--vscode-input-foreground)}
+select option{color:var(--vscode-dropdown-foreground);background:var(--vscode-dropdown-background)}
+button,select,input[type=color],input[type=checkbox]{cursor:pointer}
+input[type=color]{height:32px;width:45px;padding:2px}
+input[type=checkbox]{accent-color:var(--vscode-focusBorder);margin:0 6px 0 0}
+button{color:var(--vscode-button-secondaryForeground);background:var(--vscode-button-secondaryBackground)}
+button:hover{background:var(--vscode-button-secondaryHoverBackground)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:1px solid var(--vscode-focusBorder);outline-offset:1px}
+#save,#tabs .on{color:var(--vscode-button-foreground);background:var(--vscode-button-background)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.grid label{display:flex;flex-direction:column;gap:4px}
+.wide{grid-column:1/-1}
+.checks{margin-top:12px;gap:8px 16px}
+.checks label{display:flex;align-items:center}
+#tabs{margin-bottom:14px;gap:5px}
+#tabs button{flex:1}
+#preview{background:var(--vscode-editor-background);overflow:auto;padding:18px 12px;min-height:243px}
+#preview div{white-space:pre;line-height:1.8;cursor:pointer;border-left:2px solid transparent;padding-left:8px}
+#preview div.active{border-left-color:var(--vscode-focusBorder);background:var(--vscode-editor-lineHighlightBackground)}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--vscode-editor-background);border-top:1px solid var(--vscode-panel-border);padding:12px 20px;justify-content:flex-end}
+#status{margin-right:auto}#hex{flex:1;width:90px}
+#hint{margin-top:10px}
+@media(max-width:720px){body{padding:12px 12px 135px}.layout{display:flex;flex-direction:column;gap:0}aside{order:-1;position:static;width:100%}main{width:100%}#preview{padding:6px;min-height:0}#preview div{line-height:1.4}}
+</style></head>
+<body>
+<header><div><h1>章序 · 标题设置</h1><p>Code Atlas　 /　 C 与 C++ 注释</p></div>
+<select id="scope" aria-label="保存范围"><option value="user">用户 · 所有项目</option><option value="workspace">仅当前工作区</option></select></header>
+<div class="layout"><main>
+<h2>标题外观</h2>
+<section>
+<div id="tabs" class="bar"></div>
+<div class="grid">
+<label class="wide">字体<input id="font" list="fonts" maxlength="64" placeholder="留空使用编辑器字体"></label>
+<datalist id="fonts"><option>Microsoft YaHei</option><option>SimHei</option><option>SimSun</option><option>KaiTi</option><option>Consolas</option><option>JetBrains Mono</option><option>Fira Code</option></datalist>
+<label>字号（9–40 px）<input type="number" id="size" min="9" max="40"></label>
+<label>标题颜色<span class="bar"><input type="color" id="color" aria-label="选择颜色"><input id="hex" maxlength="7" aria-label="十六进制色值"></span></label>
+</div>
+<div class="checks"><label><input type="checkbox" id="bold">加粗</label><label><input type="checkbox" id="italic">斜体</label><label><input type="checkbox" id="underline">下划线</label></div>
+<h2>本级编号</h2>
+<div class="grid">
+<label class="wide">格式<select id="format"></select></label>
+<label>前缀<input id="prefix" maxlength="12" placeholder="例如 第"></label>
+<label>后缀<input id="suffix" maxlength="12" placeholder="例如 章"></label>
+</div>
+<div class="checks"><button id="copy">所有层级使用此字体</button><button id="resetLevel">还原本级</button></div>
+</section>
+<h2>编号与目录</h2>
+<section>
+<div class="grid">
+<label>排列方式<select id="mode"></select></label>
+<label>分隔符<input id="separator" maxlength="12"></label>
+<label>起始值<input id="start" type="number" min="1" max="999"></label>
+<label>补零位数<input id="pad" type="number" min="2" max="5"></label>
+</div>
+<div class="checks">
+<label><input id="numberHeadings" type="checkbox">自动编号</label>
+<label><input id="hideMarkers" type="checkbox">隐藏 // # 前缀</label>
+<label><input id="sidebar" type="checkbox">目录同步样式</label>
+<label><input id="showLines" type="checkbox">目录显示行号</label>
+</div>
+</section>
+</main>
+<aside><h2>实时预览</h2>
+<div class="bar"><select id="palette" aria-label="配色方案"><option value="">选择四色方案</option></select></div>
+<div id="preview" class="preview"></div>
+<p id="hint">点击预览标题切换层级。样式仅影响显示，不改写源码。字号超过编辑器行高时可能被裁切。</p>
+<p id="override"></p>
+</aside></div>
+<footer><span id="status" role="status"></span><button id="inherit" hidden>清除工作区覆盖</button><button id="reset">恢复默认</button><button id="revert">撤销修改</button><button id="save" disabled>保存设置</button></footer>
+<script nonce="__NONCE__">__SCRIPT__</script>
+</body></html>

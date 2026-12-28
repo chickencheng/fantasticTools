@@ -3,6 +3,39 @@ const assert = require('node:assert/strict');
 const { headings, ranges, hiddenMarkers } = require('./extension');
 const { model } = require('./graph');
 const { layout } = require('./layout');
+const style = require('./style');
+
+test('mixed chapter styles, separators and skipped levels', () => {
+  const p = style.base();
+  Object.assign(p.levels[0], {format:'chinese',prefix:'第',suffix:'章'});
+  p.levels[1].format='padded';
+  p.levels[2].format='upper';
+  p.levels[3].format='roman';
+  p.separator='-';
+  const lines=['// # A','// ## B','// ### C','// #### D','// ## E'];
+  const flatten = ns => ns.flatMap(n=>[n.number,...flatten(n.children)]);
+  const numbers=()=>flatten(headings(lines, null, p));
+  assert.deepEqual(numbers(), ['第一章','一-01','一-01-A','一-01-A-I','一-02']);
+  p.mode='flat';
+  assert.deepEqual(numbers(), ['第一章','02','C','IV','05']);
+  p.mode='local';
+  p.start=2;
+  assert.deepEqual(numbers(), ['第二章','02','B','II','03']);
+  p.numberHeadings=false;
+  assert.deepEqual(numbers(), ['', '', '', '', '']);
+});
+
+test('format boundaries and style validation',()=>{
+  const p=style.base();
+  for (const [format, n, text] of [['lower',27,'aa'],['roman',49,'XLIX'],['chinese',10,'十'],
+      ['chinese',1010,'一千零一十'],['chinese',10001,'10001'],['padded',3,'03']]) {
+    p.levels[0].format=format;
+    assert.equal(style.ordinal(p,1,n-1,0).number,text);
+  }
+  const safe=style.normalize({mode:'invalid',levels:[{size:999,color:'bad',font:'A; B'}]});
+  assert.deepEqual(safe,style.base());
+  assert.equal(style.normalize({levels:[{font:'微软雅黑',size:23}]}).levels[0].font,'微软雅黑');
+});
 
 test('automatic numbering follows hierarchy, edits and file boundaries', () => {
   const flatten = nodes => nodes.flatMap(n => [n.number, ...flatten(n.children)]);

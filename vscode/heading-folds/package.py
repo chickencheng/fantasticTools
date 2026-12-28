@@ -31,7 +31,8 @@ content += '<Override PartName="/extension/LICENSE" ContentType="text/plain"/></
 with ZipFile(output, "w") as archive:
     entries = {"[Content_Types].xml": content, "extension.vsixmanifest": manifest}
     for name in ("package.json", "README.md", "LICENSE", "extension.js", "graph.js",
-                 "graph.html", "layout.js", "view.js", "outline.svg"):
+                 "graph.html", "layout.js", "view.js", "outline.svg",
+                 "style.js", "studio.js", "studio.html", "controls.js"):
         entries["extension/" + name] = (root / name).read_text("utf-8")
     for name, text in entries.items():
         archive.writestr(ZipInfo(name), text, compress_type=ZIP_DEFLATED)

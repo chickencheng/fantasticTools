@@ -1,8 +1,10 @@
-# C/C++ 文件依赖图与 Markdown 风格标题
+# 章序 Code Atlas · C/C++ 标题与依赖图
 
-在右侧辅助栏查看文件之间的引用关系，在编辑区按注释标题折叠代码。支持 VS Code 1.151 及以上的本地工作区，不依赖 PlatformIO、ESP32 或外部图形服务。
+把 C/C++ 文件里的注释变成可折叠、可编号的章节。在右侧沿引用关系打开文件，点标题跳转到代码。内置标题编辑器，按层级设置字体和编号，不修改源码。
 
-[下载 VSIX 2.3.0](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/heading-folds-2.3.0.vsix) · [标题语法](#markdown-风格标题) · [依赖图](#文件依赖图与源码跳转)
+支持 VS Code 1.151 及以上的本地工作区，不依赖 PlatformIO、ESP32 或外部图形服务。
+
+[下载 VSIX 2.4.0](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/heading-folds-2.4.0.vsix) · [标题设置](#标题设置) · [标题语法](#markdown-风格标题) · [依赖图](#文件依赖图与源码跳转)
 
 ![Markdown 风格标题示意图，左边是注释原文，右边是分级标题，下方是折叠后的代码](assets/headings.png)
 
@@ -11,10 +13,26 @@
 在仓库根目录执行：
 
 ```sh
-code --install-extension ./vscode/heading-folds-2.3.0.vsix
+code --install-extension ./vscode/heading-folds-2.4.0.vsix
 ```
 
 扩展 ID 为 `chickencheng.heading-folds`。使用过项目专用版 `local-project.n16r8-heading-folds` 时，请先在该工作区禁用旧版以避免重复显示。若窗口未刷新，执行 `Developer: Reload Window`。
+
+## 标题设置
+
+在右侧 **章序 → 标题设置** 打开，或按 `Ctrl+Shift+P` 搜索 **章序: 编辑标题样式与编号**。每次修改先在预览中显示，点「保存设置」后应用。点击预览中的标题可以直接切换到该层级。
+
+| 可调项 | 说明 |
+| --- | --- |
+| 四级外观 | 每级独立指定本机字体、9–40 px 字号、颜色、粗体、斜体、下划线。字体留空时跟随编辑器。 |
+| 四色方案 | 经典、浅色、深海蓝、灰阶。可用取色器或输入 `#RRGGBB`。 |
+| 序号 | 分级、全文连续或仅当前层。可设起始值、分隔符、补零位数、每级前后缀。 |
+| 数字格式 | 十进制、补零数字、大小写字母、罗马数字、中文数字或隐藏本级编号。 |
+| 目录 | 独立控制行号、是否同步编辑区样式，以及编辑区的注释前缀。 |
+
+例如，一级选「中文 一」，前缀填「第」，后缀填「章」。二级选「补零 01」，排列选「仅当前层」。预览会显示 **第一章 设备管理** 和 **01 状态读取**。若要保留父级序号，改用「分级」，二级显示 **一.01 状态读取**。
+
+默认保存到用户设置。选择「仅当前工作区」后可单独保存项目样式。「清除工作区覆盖」会立即恢复继承用户设置。「恢复默认」只修改预览，保存后才生效。标题字号超过行高时可能被裁切，插件不会自动增大整个编辑区的行距。
 
 ## Markdown 风格标题
 

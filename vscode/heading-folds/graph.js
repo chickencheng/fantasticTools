@@ -1,3 +1,4 @@
+const style = require('./style');
 const path = require('node:path').posix;
 const fs = require('node:fs');
 const { randomBytes } = require('node:crypto');
@@ -62,20 +63,21 @@ function connect(vscode, context, view, folders, onChange, headings) {
             } catch { continue; }
             if (uri.toString() === active?.toString()) current = name;
             next.set(name, uri);
-            const numbered = vscode.workspace.getConfiguration('headingFolds', uri).get('numberHeadings', true);
+            const profile = style.read(vscode, uri);
             const flatten = entries => entries.flatMap(({label, line, level, number, children}) =>
-                [{label: numbered ? number + ' ' + label : label, line, level}, ...flatten(children)]);
-            sections[name] = flatten(headings(text.split(/\r?\n/), uri));
+                [{label: number ? number + ' ' + label : label, line, level}, ...flatten(children)]);
+            sections[name] = flatten(headings(text.split(/\r?\n/), uri, profile));
             files.set(name, text);
         }
         if (version !== generation) return;
         links = next;
-        await web.postMessage({...model(files), sections, current, limited});
+        await web.postMessage({...model(files), sections, current, limited, profile:style.read(vscode, root)});
     }
     const subscriptions = [
         onChange(refresh),
         web.onDidReceiveMessage(async msg => {
             if (msg.type === 'ready') return refresh();
+            if (msg.type === 'settings') return vscode.commands.executeCommand('headingFolds.edit');
             const uri = links.get(msg.file);
             if (msg.type !== 'open' || !uri) return;
             const editor = await vscode.window.showTextDocument(uri, {preview:false});
