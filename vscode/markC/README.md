@@ -4,7 +4,7 @@
 
 支持 VS Code 1.151 及以上的本地工作区，不依赖 PlatformIO、ESP32 或外部图形服务。
 
-[下载 VSIX 2.4.1](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/markC-2.4.1.vsix) · [标题设置](#标题设置) · [标题语法](#markdown-风格标题) · [依赖图](#文件依赖图与源码跳转)
+[下载 VSIX 2.4.2](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/markC-2.4.2.vsix) · [标题设置](#标题设置) · [标题语法](#markdown-风格标题) · [依赖图](#文件依赖图与源码跳转)
 
 ![Markdown 风格标题示意图，左边是注释原文，右边是分级标题，下方是折叠后的代码](assets/headings.png)
 
@@ -13,7 +13,7 @@
 在仓库根目录执行：
 
 ```sh
-code --install-extension ./vscode/markC-2.4.1.vsix
+code --install-extension ./vscode/markC-2.4.2.vsix
 ```
 
 扩展 ID 为 `chickencheng.markc`。从旧版升级时，请在扩展列表中卸载旧版，避免标题重复显示。若窗口未刷新，执行 `Developer: Reload Window`。
@@ -54,13 +54,13 @@ code --install-extension ./vscode/markC-2.4.1.vsix
 ```text
 1 设备管理
   1.1 读取状态
-    1.1.1 离线处理
-      1.1.1.1 返回错误码
+    离线处理
+      返回错误码
   1.2 保存状态
 2 通信管理
 ```
 
-每个文件单独计数，缺少中间层级时直接接在最近的上级下。关闭编号可在设置中取消勾选 `headingFolds.numberHeadings`。
+编号与标题使用同一套字体和字号。同一父标题下只有一个该级标题时不编号，也不占子级序号。每个文件单独计数，缺少中间层级时直接接在最近的上级下。关闭编号可在设置中取消勾选 `headingFolds.numberHeadings`。
 
 ### 可复制的示例
 

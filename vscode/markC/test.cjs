@@ -15,12 +15,12 @@ test('mixed chapter styles, separators and skipped levels', () => {
   const lines=['// # A','// ## B','// ### C','// #### D','// ## E'];
   const flatten = ns => ns.flatMap(n=>[n.number,...flatten(n.children)]);
   const numbers=()=>flatten(headings(lines, null, p));
-  assert.deepEqual(numbers(), ['第一章','一-01','一-01-A','一-01-A-I','一-02']);
+  assert.deepEqual(numbers(), ['','01','','','02']);
   p.mode='flat';
-  assert.deepEqual(numbers(), ['第一章','02','C','IV','05']);
+  assert.deepEqual(numbers(), ['','01','','','02']);
   p.mode='local';
   p.start=2;
-  assert.deepEqual(numbers(), ['第二章','02','B','II','03']);
+  assert.deepEqual(numbers(), ['','02','','','03']);
   p.numberHeadings=false;
   assert.deepEqual(numbers(), ['', '', '', '', '']);
 });
@@ -40,12 +40,12 @@ test('format boundaries and style validation',()=>{
 test('automatic numbering follows hierarchy, edits and file boundaries', () => {
   const flatten = nodes => nodes.flatMap(n => [n.number, ...flatten(n.children)]);
   const lines = ['// # A', '// ## B', '// ### C', '// #### D', '// ## E', '// # F', '// ### G'];
-  assert.deepEqual(flatten(headings(lines)), ['1','1.1','1.1.1','1.1.1.1','1.2','2','2.1']);
+  assert.deepEqual(flatten(headings(lines)), ['1','1.1','','','1.2','2','']);
   lines.splice(1, 0, '// ## New');
   assert.equal(headings(lines)[0].children[1].number, '1.2');
   lines.splice(1, 1);
   assert.equal(headings(lines)[0].children[0].number, '1.1');
-  assert.equal(headings(['// ## Another file'])[0].number, '1');
+  assert.equal(headings(['// ## Another file'])[0].number, '');
   assert.equal(headings(Array(12).fill('// # Duplicate'))[11].number, '12');
 });
 
@@ -90,4 +90,15 @@ test('cycles, disconnected files and empty projects', () => {
   assert.equal(nodes.size, 3);
   assert.equal(new Set([...nodes.values()].map(n => [n.x,n.y].join())).size,3);
   assert.equal(layout(model(new Map())).nodes.size, 0);
+});
+
+test('only siblings count, singleton levels pass the nearest numbered parent through', () => {
+  const lines = ['// # A','// ## B','// ### C','// ### D','// # E'];
+  const first = headings(lines)[0];
+  assert.equal(first.children[0].number,'');
+  assert.deepEqual(first.children[0].children.map(n=>n.number),['1.1','1.2']);
+  lines.splice(4,0,'// ## Another');
+  assert.equal(headings(lines)[0].children[0].number,'1.1');
+  lines.splice(4,1);
+  assert.equal(headings(lines)[0].children[0].number,'');
 });

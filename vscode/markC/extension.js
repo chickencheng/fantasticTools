@@ -38,12 +38,29 @@ function headings(lines, uri, profile = style.base()) {
         // 以实际父节点为准，跳过某级时不生成 1.0.1 之类的空层。
         const parent = parents.at(-1);
         const siblings = parent ? parent.children : roots;
-        const ord = style.ordinal(profile, node.level, siblings.length, serial++, parent?.parts);
-        node.number = ord.number;
-        node.parts = ord.parts;
         siblings.push(node);
         parents.push(node);
     });
+    // 收齐同级标题后再编号。独立标题不占序号，子节点沿用最近的有效父编号。
+    function assign(nodes, inherited) {
+        const totals = new Map();
+        const counts = new Map();
+        for (const {level} of nodes) totals.set(level, (totals.get(level) || 0) + 1);
+        for (const node of nodes) {
+            const level = node.level;
+            let parts = inherited;
+            node.number = '';
+            if (totals.get(level) > 1 && profile.levels[level-1].format !== 'none') {
+                const index = counts.get(level) || 0;
+                const result = style.ordinal(profile, level, index, serial++, inherited);
+                node.number = result.number;
+                parts = result.parts;
+                counts.set(level, index + 1);
+            }
+            assign(node.children, parts);
+        }
+    }
+    assign(roots, []);
     return roots;
 }
 
@@ -80,7 +97,14 @@ function bindHeadingStyles(vscode, context, folders) {
             return vscode.window.createTextEditorDecorationType({
                 color: row.color, fontWeight: row.bold ? 'bold' : 'normal',
                 fontStyle: row.italic ? 'italic' : 'normal', letterSpacing: 'normal',
-                textDecoration: css
+                textDecoration: css,
+                // 虚拟序号由独立的 before 元素渲染，需显式复用标题字体。
+                before: {
+                    color: row.color,
+                    fontWeight: row.bold ? 'bold' : 'normal',
+                    fontStyle: row.italic ? 'italic' : 'normal',
+                    textDecoration: css
+                }
             });
         });
         cache.set(key, {signature, styles});

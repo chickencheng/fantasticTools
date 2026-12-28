@@ -4,7 +4,7 @@
 
 | 扩展 | 功能 | 安装包 |
 | --- | --- | --- |
-| [markC](markC/README.md) | 用注释给代码分章节，点标题跳转，点箭头折叠 | [下载 2.4.1](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/markC-2.4.1.vsix) |
+| [markC](markC/README.md) | 用注释给代码分章节，点标题跳转，点箭头折叠 | [下载 2.4.2](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/markC-2.4.2.vsix) |
 
 下载后在 VS Code 执行 **Extensions: Install from VSIX…**，选择下载的文件。升级时使用新版 VSIX，卸载时在扩展面板找到对应扩展并选择「卸载」。
 

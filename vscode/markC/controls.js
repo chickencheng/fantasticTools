@@ -37,11 +37,12 @@ function preview(){
   const box=$('preview');
   box.replaceChildren();
   const numbers=[];
+  let visible=0;
   const counts=[0,0,0,0];
-  const sample=[[1,'设备管理'],[2,'状态读取'],[3,'离线处理'],[4,'返回错误码'],[2,'按键采样'],[1,'通信管理']];
-  sample.forEach(([depth,label],serial)=>{
+  const sample=[[1,'设备管理'],[2,'状态读取'],[3,'离线处理'],[4,'返回错误码'],[4,'记录状态'],[3,'在线处理'],[2,'按键采样'],[1,'通信管理']];
+  sample.forEach(([depth,label])=>{
     const i=depth-1, row=profile.levels[i];
-    const value=AtlasStyle.ordinal(profile,depth,counts[i]++,serial,numbers[i-1]);
+    const value=AtlasStyle.ordinal(profile,depth,counts[i]++,row.format==="none"?visible:visible++,numbers[i-1]);
     numbers[i]=value.parts;
     counts.fill(0,i+1);
     const text=document.createElement('div');

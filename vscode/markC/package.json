@@ -2,7 +2,7 @@
   "name": "markc",
   "displayName": "markC",
   "description": "用注释给 C/C++ 代码分章节，自动编号，点击标题跳转或折叠。字体和颜色都能改，还能看图了解文件之间的引用关系。",
-  "version": "2.4.1",
+  "version": "2.4.2",
   "publisher": "chickencheng",
   "engines": {
     "vscode": "^1.151.0"
