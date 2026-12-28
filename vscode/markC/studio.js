@@ -4,11 +4,11 @@ const style = require('./style');
 
 function register(vscode, context) {
   let panel;
-  context.subscriptions.push(vscode.commands.registerCommand('headingFolds.edit', () => {
+  context.subscriptions.push(vscode.commands.registerCommand('markc.edit', () => {
     if (panel) return panel.reveal();
     const active = vscode.window.activeTextEditor?.document.uri;
     const folder = (active && vscode.workspace.getWorkspaceFolder(active)) || vscode.workspace.workspaceFolders?.[0];
-    const win = vscode.window.createWebviewPanel('headingFolds.studio', '章序 · 标题设置',
+    const win = vscode.window.createWebviewPanel('markc.studio', 'markC · 标题设置',
       vscode.ViewColumn.Active, {enableScripts:true, retainContextWhenHidden:true, localResourceRoots:[]});
     panel=win;
     const web=win.webview;

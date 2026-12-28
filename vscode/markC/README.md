@@ -1,10 +1,10 @@
-# 章序 Code Atlas · C/C++ 标题与依赖图
+# markC
 
-把 C/C++ 文件里的注释变成可折叠、可编号的章节。在右侧沿引用关系打开文件，点标题跳转到代码。内置标题编辑器，按层级设置字体和编号，不修改源码。
+在 C/C++ 代码里写一行 `// # 按键处理`，就能给这段代码加个标题。点击目录跳到对应位置，点标题旁的箭头收起整段代码。想知道一个文件用到了哪些文件，打开右侧的依赖图就能看到。
 
 支持 VS Code 1.151 及以上的本地工作区，不依赖 PlatformIO、ESP32 或外部图形服务。
 
-[下载 VSIX 2.4.0](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/heading-folds-2.4.0.vsix) · [标题设置](#标题设置) · [标题语法](#markdown-风格标题) · [依赖图](#文件依赖图与源码跳转)
+[下载 VSIX 2.4.1](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/markC-2.4.1.vsix) · [标题设置](#标题设置) · [标题语法](#markdown-风格标题) · [依赖图](#文件依赖图与源码跳转)
 
 ![Markdown 风格标题示意图，左边是注释原文，右边是分级标题，下方是折叠后的代码](assets/headings.png)
 
@@ -13,14 +13,14 @@
 在仓库根目录执行：
 
 ```sh
-code --install-extension ./vscode/heading-folds-2.4.0.vsix
+code --install-extension ./vscode/markC-2.4.1.vsix
 ```
 
-扩展 ID 为 `chickencheng.heading-folds`。使用过项目专用版 `local-project.n16r8-heading-folds` 时，请先在该工作区禁用旧版以避免重复显示。若窗口未刷新，执行 `Developer: Reload Window`。
+扩展 ID 为 `chickencheng.markc`。从旧版升级时，请在扩展列表中卸载旧版，避免标题重复显示。若窗口未刷新，执行 `Developer: Reload Window`。
 
 ## 标题设置
 
-在右侧 **章序 → 标题设置** 打开，或按 `Ctrl+Shift+P` 搜索 **章序: 编辑标题样式与编号**。每次修改先在预览中显示，点「保存设置」后应用。点击预览中的标题可以直接切换到该层级。
+在右侧 **markC → 标题设置** 打开，或按 `Ctrl+Shift+P` 搜索 **markC: 编辑标题样式与编号**。每次修改先在预览中显示，点「保存设置」后应用。点击预览中的标题可以直接切换到该层级。
 
 | 可调项 | 说明 |
 | --- | --- |
@@ -105,6 +105,6 @@ node --test test.cjs
 python package.py
 ```
 
-打包脚本根据 package.json 生成上级目录的 VSIX。卸载命令为 `code --uninstall-extension chickencheng.heading-folds`。
+打包脚本根据 package.json 生成上级目录的 VSIX。卸载命令为 `code --uninstall-extension chickencheng.markc`。
 
 [返回 VS Code 扩展](../README.md) · [MIT](LICENSE)

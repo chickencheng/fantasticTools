@@ -77,7 +77,7 @@ function connect(vscode, context, view, folders, onChange, headings) {
         onChange(refresh),
         web.onDidReceiveMessage(async msg => {
             if (msg.type === 'ready') return refresh();
-            if (msg.type === 'settings') return vscode.commands.executeCommand('headingFolds.edit');
+            if (msg.type === 'settings') return vscode.commands.executeCommand('markc.edit');
             const uri = links.get(msg.file);
             if (msg.type !== 'open' || !uri) return;
             const editor = await vscode.window.showTextDocument(uri, {preview:false});

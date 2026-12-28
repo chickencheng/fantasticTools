@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 root = Path(__file__).resolve().parent
 package = json.loads((root / "package.json").read_text("utf-8"))
 version = package["version"]
-output = root.parent / f"{package['name']}-{version}.vsix"
+output = root.parent / f"{package['displayName']}-{version}.vsix"
 manifest = f"""<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
   <Metadata>
     <Identity Language="en-US" Id="{package['name']}" Version="{version}" Publisher="{package['publisher']}"/>

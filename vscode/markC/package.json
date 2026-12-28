@@ -1,8 +1,8 @@
 {
-  "name": "heading-folds",
-  "displayName": "章序 Code Atlas · C/C++ 标题与依赖图",
-  "description": "在 C/C++ 注释中用 // # 组织四级标题。可视化设置字体、配色和编号，折叠代码，沿 #include 依赖图定位文件与章节。",
-  "version": "2.4.0",
+  "name": "markc",
+  "displayName": "markC",
+  "description": "用注释给 C/C++ 代码分章节，自动编号，点击标题跳转或折叠。字体和颜色都能改，还能看图了解文件之间的引用关系。",
+  "version": "2.4.1",
   "publisher": "chickencheng",
   "engines": {
     "vscode": "^1.151.0"
@@ -11,12 +11,12 @@
     "onLanguage:c",
     "onLanguage:cpp",
     "onView:fantastic.dependencies",
-    "onCommand:headingFolds.edit"
+    "onCommand:markc.edit"
   ],
   "main": "./extension.js",
   "contributes": {
     "configuration": {
-      "title": "章序 Code Atlas",
+      "title": "markC",
       "properties": {
         "headingFolds.hideMarkers": {
           "type": "boolean",
@@ -34,7 +34,7 @@
           "type": "object",
           "scope": "resource",
           "default": {},
-          "markdownDescription": "标题外观、序号格式与目录偏好。使用命令 **章序：编辑标题样式与编号** 预览并保存。"
+          "markdownDescription": "标题外观、序号格式与目录偏好。使用命令 **markC：编辑标题样式与编号** 预览并保存。"
         }
       }
     },
@@ -42,7 +42,7 @@
       "secondarySidebar": [
         {
           "id": "fantastic-directory",
-          "title": "章序",
+          "title": "markC",
           "icon": "outline.svg"
         }
       ]
@@ -51,7 +51,7 @@
       "fantastic-directory": [
         {
           "id": "fantastic.dependencies",
-          "name": "章序 · 依赖图",
+          "name": "markC · 依赖图",
           "visibility": "visible",
           "type": "webview"
         }
@@ -59,23 +59,23 @@
     },
     "commands": [
       {
-        "command": "headingFolds.edit",
+        "command": "markc.edit",
         "title": "编辑标题样式与编号",
-        "category": "章序",
+        "category": "markC",
         "icon": "$(settings-gear)"
       }
     ],
     "menus": {
       "view/title": [
         {
-          "command": "headingFolds.edit",
+          "command": "markc.edit",
           "when": "view == fantastic.dependencies",
           "group": "navigation"
         }
       ],
       "editor/title/context": [
         {
-          "command": "headingFolds.edit",
+          "command": "markc.edit",
           "when": "resourceLangId == c || resourceLangId == cpp"
         }
       ]
@@ -85,7 +85,7 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/chickencheng/fantasticTools.git",
-    "directory": "vscode/heading-folds"
+    "directory": "vscode/markC"
   },
   "categories": [
     "Visualization",
