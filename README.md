@@ -7,9 +7,9 @@
 ## Obsidian
 
 <p>
-  <a href="obsidian/starry-home/README.md"><img src="obsidian/assets/starry-home.svg" width="180" alt="starry-home · 主页布局示意图"></a>
-  <a href="obsidian/starry-graph/README.md"><img src="obsidian/assets/starry-graph.svg" width="180" alt="starry-graph · 笔记关联图谱示意图"></a>
-  <a href="obsidian/starry-theme/README.md"><img src="obsidian/assets/starry-theme.svg" width="180" alt="starry-theme · 笔记排版与配色示意图"></a>
+  <a href="obsidian/assets/starry-home.webp"><img src="obsidian/assets/starry-home.webp" width="240" alt="starry-home · 主页布局界面截图"></a>
+  <a href="obsidian/assets/starry-graph.webp"><img src="obsidian/assets/starry-graph.webp" width="240" alt="starry-graph · 笔记关联图谱界面截图"></a>
+  <a href="obsidian/assets/starry-theme.webp"><img src="obsidian/assets/starry-theme.webp" width="240" alt="starry-theme · 笔记排版与配色界面截图"></a>
 </p>
 
 | 插件 | 功能 | 版本 |
@@ -21,6 +21,11 @@
 [下载与安装](obsidian/README.md)
 
 ## VS Code
+
+<p>
+  <a href="vscode/markC/assets/headings.png"><img src="vscode/markC/assets/headings-preview.webp" width="355" alt="markC · 标题分级与折叠"></a>
+  <a href="vscode/markC/assets/graph.png"><img src="vscode/markC/assets/graph-preview.webp" width="355" alt="markC · 文件依赖与源码跳转"></a>
+</p>
 
 | 扩展 | 功能 | 版本 |
 | --- | --- | --- |
