@@ -12,7 +12,7 @@
 
 | 插件 | 功能 | 版本 |
 | --- | --- | --- |
-| [starry-home](obsidian/starry-home/README.md) | 自由摆放常用笔记、待办、随记和日历，搭一个自己的主页 | 1.7.6 |
+| [starry-home](obsidian/starry-home/README.md) | 自由布置主页，拖动待办安排时间，记录每日打卡 | 1.8.4 |
 | [starry-graph](obsidian/starry-graph/README.md) | 把笔记画成星系图，沿着连线找相关内容 | 1.1.1 |
 | [starry-theme](obsidian/starry-theme/README.md) | 调整界面配色和笔记排版，可选预设或自己配色 | 1.1.0 |
 
