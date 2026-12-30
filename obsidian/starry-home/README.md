@@ -1,6 +1,6 @@
 # starry-home
 
-[下载 1.8.4](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-home-1.8.4.zip) · [安装步骤](../README.md#安装) · [返回工具箱](../../README.md)
+[下载 1.8.6](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-home-1.8.6.zip) · [安装步骤](../README.md#安装) · [返回工具箱](../../README.md)
 
 把常用笔记、待办、日程图、打卡和随记放在自己的 Obsidian 主页上。支持 Obsidian 1.6.0 及以上桌面版。
 
@@ -10,6 +10,9 @@
 2. 右键页面空白处，选择「添加小组件」。拖动卡片顶部调整位置，拖右下角改变大小。移除组件会保留数据。
 3. 右键右侧的页面图标，选择「页面设置」改名或更换图标。拖动图标可排序。
 4. 点击搜索框旁的箭头收起页头。每页会记住自己的折叠状态。页名旁的刷新按钮可以单独换一句诗。
+
+
+在组件内滚动只浏览当前内容，到顶或到底也不会翻页。需要切换页面时，把鼠标移到页面空白处滚动，或按左右方向键。
 
 ## 待办与打卡
 

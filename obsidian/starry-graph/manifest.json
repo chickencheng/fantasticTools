@@ -1,7 +1,7 @@
 {
   "id": "starry-graph",
   "name": "starry-graph",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "minAppVersion": "1.7.2",
   "description": "交互式星系知识图谱，浏览笔记层级和双向链接。",
   "author": "chicken",

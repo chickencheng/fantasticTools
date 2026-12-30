@@ -1,6 +1,6 @@
 # starry-graph
 
-[下载 1.1.1](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-graph-1.1.1.zip) · [安装步骤](../README.md#安装) · [返回工具箱](../../README.md)
+[下载 1.1.2](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-graph-1.1.2.zip) · [安装步骤](../README.md#安装) · [返回工具箱](../../README.md)
 
 从一篇笔记出发，看看它引用了谁，又被哪些笔记引用。图谱在独立标签页打开，保留 Obsidian 自带的关系图谱。
 

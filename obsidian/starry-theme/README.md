@@ -1,6 +1,6 @@
 # starry-theme
 
-[下载 1.1.0](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-theme-1.1.0.zip) · [安装步骤](../README.md#安装) · [返回工具箱](../../README.md)
+[下载 1.1.1](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-theme-1.1.1.zip) · [安装步骤](../README.md#安装) · [返回工具箱](../../README.md)
 
 一处调整整个库的界面和 Markdown 排版。可以单独使用，无需安装主页插件。
 

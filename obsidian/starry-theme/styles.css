@@ -71,3 +71,22 @@ body .nav-file-title:not(.is-active),body .nav-folder-title,body .outline .tree-
 .orbit-tone input::-webkit-color-swatch-wrapper{padding:0}.orbit-tone input::-webkit-color-swatch{border-radius:6px;border:1px solid #8885}
 .orbit-palette .orbit-reset{width:100%;margin-top:22px;color:var(--text-accent)}
 .orbit-palette p{font-size:12px;line-height:1.75;color:var(--text-muted)}
+
+@media (forced-colors:none){
+body::-webkit-scrollbar,
+body *::-webkit-scrollbar{width:8px!important;height:8px!important;background:transparent!important;box-shadow:none!important}
+body::-webkit-scrollbar-button,
+body *::-webkit-scrollbar-button{display:none!important;width:0!important;height:0!important}
+body::-webkit-scrollbar-track,
+body *::-webkit-scrollbar-track{background:transparent!important;border:0!important;box-shadow:none!important}
+body::-webkit-scrollbar-track-piece,
+body *::-webkit-scrollbar-track-piece{background:transparent!important;border:0!important}
+body::-webkit-scrollbar-corner,
+body *::-webkit-scrollbar-corner{background:transparent!important;border:0!important}
+body::-webkit-scrollbar-thumb,
+body *::-webkit-scrollbar-thumb{border:2px solid transparent!important;background:color-mix(in srgb,var(--orbit-secondary,#a7aed1) 32%,transparent) padding-box!important;border-radius:10px!important;box-shadow:none!important;min-height:24px;min-width:24px}
+body::-webkit-scrollbar-thumb:hover,
+body *::-webkit-scrollbar-thumb:hover{border-width:1px!important;background-color:color-mix(in srgb,var(--orbit-primary,#99b9ea) 65%,transparent)!important}
+body::-webkit-scrollbar-thumb:active,
+body *::-webkit-scrollbar-thumb:active{background-color:var(--orbit-primary,#99b9ea)!important}
+}
