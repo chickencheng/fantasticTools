@@ -1,16 +1,14 @@
 # Fantastic Tools · 妙妙工具箱
 
-一些让常用软件更顺手的小工具。每个工具都能独立安装，挑自己需要的就好。
+这里收集了一些让常用软件更顺手的小工具。仓库中自制的插件和扩展由 AI 生成，可按需独立安装。
 
 [Obsidian](#obsidian) · [VS Code](#vs-code) · [DSH](#dsh)
 
 ## Obsidian
 
-<p>
-  <a href="obsidian/assets/starry-home.webp"><img src="obsidian/assets/starry-home.webp" width="240" alt="starry-home · 主页布局界面截图"></a>
-  <a href="obsidian/assets/starry-graph.webp"><img src="obsidian/assets/starry-graph.webp" width="240" alt="starry-graph · 笔记关联图谱界面截图"></a>
-  <a href="obsidian/assets/starry-theme.webp"><img src="obsidian/assets/starry-theme.webp" width="240" alt="starry-theme · 笔记排版与配色界面截图"></a>
-</p>
+| [starry-home](obsidian/starry-home/README.md) · 个人主页 | [starry-graph](obsidian/starry-graph/README.md) · 知识图谱 | [starry-theme](obsidian/starry-theme/README.md) · 主题配色 |
+| :---: | :---: | :---: |
+| <a href="obsidian/assets/starry-home.webp"><img src="obsidian/assets/starry-home-preview.webp" width="240" height="160" alt="starry-home · 个人主页"></a> | <a href="obsidian/assets/starry-graph.webp"><img src="obsidian/assets/starry-graph-preview.webp" width="240" height="160" alt="starry-graph · 知识图谱"></a> | <a href="obsidian/assets/starry-theme.webp"><img src="obsidian/assets/starry-theme-preview.webp" width="240" height="160" alt="starry-theme · 主题配色"></a> |
 
 | 插件 | 功能 | 版本 |
 | --- | --- | --- |
@@ -22,10 +20,9 @@
 
 ## VS Code
 
-<p>
-  <a href="vscode/markC/assets/headings.png"><img src="vscode/markC/assets/headings-preview.webp" width="355" alt="markC · 标题分级与折叠"></a>
-  <a href="vscode/markC/assets/graph.png"><img src="vscode/markC/assets/graph-preview.webp" width="355" alt="markC · 文件依赖与源码跳转"></a>
-</p>
+| [markC](vscode/markC/README.md) · 标题分级与折叠 | [markC](vscode/markC/README.md) · 文件依赖与跳转 |
+| :---: | :---: |
+| <a href="vscode/markC/assets/headings.png"><img src="vscode/markC/assets/headings-preview.webp" width="240" height="160" alt="markC · 标题分级与折叠"></a> | <a href="vscode/markC/assets/graph.png"><img src="vscode/markC/assets/graph-preview.webp" width="240" height="160" alt="markC · 文件依赖与跳转"></a> |
 
 | 扩展 | 功能 | 版本 |
 | --- | --- | --- |
