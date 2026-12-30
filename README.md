@@ -6,6 +6,12 @@
 
 ## Obsidian
 
+<p>
+  <a href="obsidian/starry-home/README.md"><img src="obsidian/assets/starry-home.svg" width="180" alt="starry-home · 主页布局示意图"></a>
+  <a href="obsidian/starry-graph/README.md"><img src="obsidian/assets/starry-graph.svg" width="180" alt="starry-graph · 笔记关联图谱示意图"></a>
+  <a href="obsidian/starry-theme/README.md"><img src="obsidian/assets/starry-theme.svg" width="180" alt="starry-theme · 笔记排版与配色示意图"></a>
+</p>
+
 | 插件 | 功能 | 版本 |
 | --- | --- | --- |
 | [starry-home](obsidian/starry-home/README.md) | 自由摆放常用笔记、待办、随记和日历，搭一个自己的主页 | 1.7.6 |
