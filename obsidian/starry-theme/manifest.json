@@ -1,0 +1,9 @@
+{
+  "name": "starry-theme",
+  "version": "1.1.0",
+  "minAppVersion": "1.6.0",
+  "author": "chicken",
+  "description": "全局界面与 Markdown 美化，支持五套预设及自定义配色。",
+  "id": "starry-theme",
+  "isDesktopOnly": false
+}

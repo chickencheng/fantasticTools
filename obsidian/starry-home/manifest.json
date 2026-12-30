@@ -1,0 +1,9 @@
+{
+  "id": "starry-home",
+  "name": "starry-home",
+  "version": "1.7.6",
+  "minAppVersion": "1.6.0",
+  "description": "个人主页、快捷导航、日历和可自由布局的小组件。",
+  "author": "chicken",
+  "isDesktopOnly": true
+}

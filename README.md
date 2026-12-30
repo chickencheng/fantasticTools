@@ -1,83 +1,38 @@
 # Fantastic Tools · 妙妙工具箱
 
-给常用软件添一点顺手的小工具。每个工具可以独立安装，用哪个就拿哪个。
+一些让常用软件更顺手的小工具。每个工具都能独立安装，挑自己需要的就好。
 
-[DSH 插件](dsh/README.md) · [VS Code 扩展](vscode/README.md) · [添加工具](#添加工具) · [English](#english)
+[Obsidian](#obsidian) · [VS Code](#vs-code) · [DSH](#dsh)
 
-## 挑一个工具
+## Obsidian
 
-| 想做什么 | 工具 | 适用环境 | 版本 |
-| --- | --- | --- | --- |
-| 给 C/C++ 代码写目录，点标题跳转，查看文件之间的引用关系 | [markC](vscode/markC/README.md) | VS Code · C / C++ | [2.4.2 VSIX](vscode/markC-2.4.2.vsix) |
-| 类似网页元素捕捉器，轻松调整背景、透明度和毛玻璃，按时间切换壁纸 | [Any Background](dsh/dsh-any-background/README.zh.md) | DSH Web / 桌面端 | 0.4.2 |
-| 在侧栏运行的powershell命令台、记录复用历史命令、图形化选择文件路径 | [命令台](dsh/ps-command-bench/README.md) | DSH 桌面端 · Windows | 0.7.0 |
+| 插件 | 功能 | 版本 |
+| --- | --- | --- |
+| [starry-home](obsidian/starry-home/README.md) | 自由摆放常用笔记、待办、随记和日历，搭一个自己的主页 | 1.7.6 |
+| [starry-graph](obsidian/starry-graph/README.md) | 把笔记画成星系图，沿着连线找相关内容 | 1.1.1 |
+| [starry-theme](obsidian/starry-theme/README.md) | 调整界面配色和笔记排版，可选预设或自己配色 | 1.1.0 |
 
-## VS Code 功能预览
+[下载与安装](obsidian/README.md)
 
-**markC** 把 C/C++ 注释变成可以点击和折叠的目录。在[标题设置](vscode/markC/README.md#标题设置)里可以换字体、改颜色、调整编号。
+## VS Code
 
-在 C/C++ 注释中使用 `// #` 到 `// ####`，标题会按模块、功能和步骤自动编号。下图对比原文、分级标题和折叠后的效果。
+| 扩展 | 功能 | 版本 |
+| --- | --- | --- |
+| [markC](vscode/markC/README.md) | 用注释给 C/C++ 代码分章节，折叠代码、跳转标题、查看文件依赖 | 2.4.2 |
 
-[![Markdown 风格的四级标题与折叠示意](vscode/markC/assets/headings.png)](vscode/markC/README.md#markdown-风格标题)
+[下载与安装](vscode/README.md)
 
-点击文件节点打开源码，再从标题目录跳到对应行。
+## DSH
 
-[![文件依赖图与标题导航示意](vscode/markC/assets/graph.png)](vscode/markC/README.md#文件依赖图与源码跳转)
+| 插件 | 功能 | 版本 |
+| --- | --- | --- |
+| [Any Background](dsh/dsh-any-background/README.zh.md) | 换背景、调透明度和毛玻璃效果，还能定时切换壁纸 | 0.4.2 |
+| [命令台](dsh/ps-command-bench/README.md) | 在侧栏运行 PowerShell，保存和复用常用命令 | 0.7.0 |
 
-## 快速安装
+[安装与使用](dsh/README.md)
 
-克隆后在仓库根目录运行对应命令。只需要 VS Code 扩展时，也可以直接下载 [VSIX 安装包](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/markC-2.4.2.vsix)，用 VS Code 的 **Extensions: Install from VSIX…** 打开。
+## 反馈与建议
 
-```sh
-git clone https://github.com/chickencheng/fantasticTools.git
-cd fantasticTools
-```
+遇到问题或有新想法，欢迎[提个 Issue](https://github.com/chickencheng/fantasticTools/issues)。
 
-**VS Code · markC**
-
-```sh
-code --install-extension ./vscode/markC-2.4.2.vsix
-```
-
-打开 C/C++ 工程，点击右侧辅助栏的「依赖图」。在代码里写下 `// # 模块` 和 `// ## 功能` 即可使用标题折叠。
-
-**DSH · 背景插件**
-
-```sh
-dsh plugin --profile web add dsh-any-background
-```
-
-**DSH · Windows 命令台**
-
-```powershell
-.\dsh\ps-command-bench\install.ps1
-```
-
-安装 DSH 插件后请完全退出并重新启动 DSH。命令台以当前用户权限运行命令，仅限本机使用。原先两个插件的目录已移至 `dsh/`，已安装的插件无需迁移。详见 [安装、升级与卸载说明](dsh/README.md)。
-
-## 仓库结构
-
-```text
-fantasticTools/
-├── dsh/
-│   ├── dsh-any-background/       主题与壁纸
-│   └── ps-command-bench/         PowerShell 命令台
-└── vscode/
-    ├── markC/                   扩展源码、测试和打包脚本
-    └── markC-2.4.2.vsix         可直接安装的扩展
-```
-
-## 添加工具
-
-按宿主或用途分组，每个工具使用独立目录。新增类别时创建同级目录，给工具写一份包含用途、运行环境、安装、示例和卸载方法的 README，并更新首页索引。
-
-- DSH 插件保留可安装的 `lib/` 和原作者许可。VS Code 扩展同时提供源码和版本化安装包。
-- 不提交密钥、个人路径、用户数据、依赖缓存或 `node_modules/`。
-- 在短分支上开发，验证后合并到 `main`。提交示例为 `feat(vscode): 添加文件依赖图`。
-- 文本使用 UTF-8，脚本行尾见 [.gitattributes](.gitattributes)。
-
-## English
-
-Independent tools for DSH and VS Code. Browse the [DSH plugins](dsh/README.md#english) or install the [C/C++ dependency graph and heading folding extension](vscode/markC/README.md). Each tool works independently.
-
-[MIT](LICENSE) · 各工具保留自己的许可与作者信息。[Any Background](https://github.com/Tkingxiao/dsh-any-background) 由 Tkingxiao 开发。
+维护者 · [chicken](https://github.com/chickencheng)

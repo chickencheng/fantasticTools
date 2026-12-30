@@ -1,9 +1,10 @@
 # ps-command-bench · DSH 命令台
 
-DeepSeek Harness（DSH）插件 **`dsh-powershell-console`** 的载体目录。目录名沿用 `ps-command-bench`，
-因为 profile 里那条 bundle 是按**目录名**解析的（详见文末「包名与目录名」）。
+[返回分类](../README.md) · [返回工具箱](../../README.md)
 
-它把「PowerShell 命令台」做进 DSH 界面：左侧栏一个「命令台」入口，主区一页控制台，直接在本机执行命令并回显输出，不用切到外部终端。
+在 DSH 的侧栏打开「命令台」，就能直接在本机运行 PowerShell、查看输出，或从历史记录里再执行一次常用命令。
+
+[安装步骤](#安装) · [安全说明](#安全)
 
 ## 功能
 

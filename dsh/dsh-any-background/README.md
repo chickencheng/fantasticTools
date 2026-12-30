@@ -1,5 +1,9 @@
 # dsh-any-background
 
+[DSH plugins](../README.md) · [Toolbox](../../README.md) · [中文说明](README.zh.md)
+
+Pick a wallpaper, adjust the blur and opacity, or schedule different backgrounds throughout the day.
+
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-any-background"><img alt="npm version" src="https://img.shields.io/npm/v/dsh-any-background?color=4d6bfe"></a>
   <a href="https://www.npmjs.com/package/dsh-any-background"><img alt="npm monthly downloads" src="https://img.shields.io/npm/dm/dsh-any-background?color=4d6bfe"></a>

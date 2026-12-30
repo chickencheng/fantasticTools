@@ -2,7 +2,7 @@
 
 # DSH 插件集
 
-面向 **DeepSeek Harness（DSH）** 的开箱即用插件，一个换外观，一个跑命令。
+想给 DeepSeek Harness 换壁纸，选 Any Background。想在侧栏直接运行 PowerShell，选 Windows 桌面版命令台。两个插件可以分开安装。
 
 [插件一览](#插件一览) · [安装](#安装) · [返回工具箱](../README.md) · [English](#english)
 

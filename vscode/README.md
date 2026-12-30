@@ -2,6 +2,8 @@
 
 [返回妙妙工具箱](../README.md)
 
+经常在长文件里来回找函数？用 markC 给代码加上章节标题，就可以从目录直接跳到要看的地方。
+
 | 扩展 | 功能 | 安装包 |
 | --- | --- | --- |
 | [markC](markC/README.md) | 用注释给代码分章节，点标题跳转，点箭头折叠 | [下载 2.4.2](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/vscode/markC-2.4.2.vsix) |

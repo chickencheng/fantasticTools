@@ -1,5 +1,11 @@
 # dsh-any-background
 
+[返回分类](../README.md) · [返回工具箱](../../README.md)
+
+想换整页壁纸，或只调整某个区域的透明度？用元素选择器点选区域，再调整背景和模糊程度。
+
+[看截图](#截图) · [安装步骤](#安装)
+
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-any-background"><img alt="npm 版本" src="https://img.shields.io/npm/v/dsh-any-background?color=4d6bfe"></a>
   <a href="https://www.npmjs.com/package/dsh-any-background"><img alt="npm 月下载量" src="https://img.shields.io/npm/dm/dsh-any-background?color=4d6bfe"></a>
