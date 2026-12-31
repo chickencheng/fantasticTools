@@ -6,7 +6,7 @@
 
 | 想做什么 | 使用说明 | 最低版本 | 安装包 |
 | --- | --- | --- | --- |
-| 管理待办、日程和打卡 | [starry-home](starry-home/README.md) | 1.6.0 桌面版 | [下载 1.8.6](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-home-1.8.6.zip) |
+| 管理待办、日程和打卡 | [starry-home](starry-home/README.md) | 1.6.0 桌面版 | [下载 1.8.14](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-home-1.8.14.zip) |
 | 看看哪些笔记互相引用 | [starry-graph](starry-graph/README.md) | 1.7.2 | [下载 1.1.2](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-graph-1.1.2.zip) |
 | 更换配色和笔记样式 | [starry-theme](starry-theme/README.md) | 1.6.0 | [下载 1.1.1](https://raw.githubusercontent.com/chickencheng/fantasticTools/main/obsidian/starry-theme-1.1.1.zip) |
 
